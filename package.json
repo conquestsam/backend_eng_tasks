@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "bullmq": "^5.70.4",
+    "ioredis": "^5.10.0"
+  }
+}

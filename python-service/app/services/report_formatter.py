@@ -1,24 +1,14 @@
-from datetime import datetime, timezone
 from pathlib import Path
 
-from jinja2 import Environment, FileSystemLoader, select_autoescape
+from jinja2 import Environment, FileSystemLoader
+
+from app.models.briefing import Briefing
 
 _TEMPLATE_DIR = Path(__file__).resolve().parents[1] / "templates"
+_env = Environment(loader=FileSystemLoader(str(_TEMPLATE_DIR)), autoescape=True)
 
 
-class ReportFormatter:
-    """Starter formatter utility for future report-generation work."""
-
-    def __init__(self) -> None:
-        self._env = Environment(
-            loader=FileSystemLoader(str(_TEMPLATE_DIR)),
-            autoescape=select_autoescape(enabled_extensions=("html", "xml"), default_for_string=True),
-        )
-
-    def render_base(self, title: str, body: str) -> str:
-        template = self._env.get_template("base.html")
-        return template.render(title=title, body=body, generated_at=self.generated_timestamp())
-
-    @staticmethod
-    def generated_timestamp() -> str:
-        return datetime.now(timezone.utc).isoformat()
+def render_briefing_html(briefing: Briefing) -> str:
+    """Render a briefing as a styled HTML report."""
+    template = _env.get_template("briefing_report.html")
+    return template.render(briefing=briefing)
